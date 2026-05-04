@@ -1,37 +1,81 @@
-# Starter Next.js TypeScript
+# 🚀 Cardano NFT Minting & Burning DApp
 
-Start a new project on Next.js. This starter template consists of a connect wallet button and wallet integration.
-      
-## Getting Started
+A modern decentralized application (DApp) for minting and burning NFTs on the Cardano blockchain.  
+Built using **Next.js, MeshJS, Blockfrost, and Pinata (IPFS)**, this project enables seamless NFT creation and asset management.
 
-Start project locally using CLI:
+---
+
+## ✨ Features
+
+- 🔗 Connect Cardano wallets (Lace, Nami, Eternl)
+- 🪙 Mint custom NFTs with metadata
+- 🔥 Burn NFTs securely
+- 💼 View wallet balance and assets
+- 🖼 Upload NFT images via **Pinata (IPFS)**
+- ⚡ Fast and user-friendly UI
+
+---
+
+## 🛠 Tech Stack
+
+- **Frontend:** Next.js + TypeScript + Tailwind CSS  
+- **Blockchain:** Cardano  
+- **SDK:** MeshJS  
+- **API Provider:** Blockfrost  
+- **Storage:** Pinata (IPFS)  
+- **Wallet Integration:** @meshsdk/react  
+
+---
+
+## 📦 Getting Started
+
+### 1️⃣ Clone the repository
 
 ```bash
-npx meshjs app-name
+git clone https://github.com/J-Praveenan/cardano-nft-minting-dapp.git
+cd cardano-nft-minting-dapp
+
 ```
 
-## Learn More
+### 2️⃣ Install dependencies
+```bash
+npm install
+```
 
-### [APIs](https://meshjs.dev/apis)
+### 3️⃣ Add environment variables
+Create a .env.local file and add:
+```bash
+NEXT_PUBLIC_BLOCKFROST=your_blockfrost_project_id
+NEXT_PUBLIC_PINATA_JWT=your_pinata_jwt
+```
+🔑 How to get Pinata JWT
+1. Go to 👉 https://app.pinata.cloud
+2. Sign up / Login
+3. Navigate to API Keys
+4. Create a new key
+5. Copy the JWT token
 
-From wallet integrations to transaction builders, Mesh makes Web3 development easy with reliable, scalable, and well-engineered APIs & developer tools.
+### 4️⃣ Run the project
+```bash
+npm run dev
+```
+🌐 Local Development
 
-### [Guides](https://meshjs.dev/guides)
+Open in browser:
 
-Whether you are new to web development or a seasoned blockchain full-stack developer, these guides will help you get started.
+👉 http://localhost:3000
 
-### [Smart Contracts](https://meshjs.dev/smart-contracts)
+---
+# 📸 NFT Metadata Fields
+1. Token Name
+2. Description
+3. Media Type (image/png, image/jpeg)
+4. Image (uploaded to IPFS via Pinata)
+---
+# 🚀 Future Improvements
+1. NFT preview before minting
+2. Transaction history
+3. Advanced metadata support
+4. Multi-file uploads
 
-Open-source smart contracts, complete with documentation, live demos, and end-to-end source code.
 
-### [React components and hooks](https://meshjs.dev/react)
-
-Frontend components for wallet connections, and useful React hooks to getting wallet states - Mesh provides everything you need to bring your Web3 user interface to life.
-
-## Connect with us
-
-Give a star on our [GitHub](https://meshjs.dev/go/github) to stay up to date with our latest developments.
-
-Follow us on [Twitter](https://meshjs.dev/go/twitter) for updates.
-
-Join our [Discord](https://meshjs.dev/go/discord) for any questions and suggestions.
