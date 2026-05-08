@@ -6,7 +6,7 @@ export default function WalletActions() {
   const { connected, disconnect } = useWallet();
 
   if (!connected) {
-    return <CardanoWallet isDark={true} persist={true} />;
+    return <CardanoWallet isDark={true} />;
   }
 
   return (

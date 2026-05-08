@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useWallet, useAssets, CardanoWallet } from "@meshsdk/react";
-import WalletHeader from "@/components/WalletHeader";
 import MintModal from "@/components/MintModal";
 import NFTGrid from "@/components/NFTGrid";
 import Header from "@/components/Header";
 import WalletInfo from "@/components/WalletInfo";
 import BalanceCard from "@/components/BalanceCard";
+import TransferModal from "@/components/TransferModal";
+import { BlockfrostProvider, MeshTxBuilder } from "@meshsdk/core";
 
 export default function Home() {
   const { wallet, connected } = useWallet();
@@ -19,6 +20,8 @@ export default function Home() {
   const [file, setFile] = useState<File | null>(null);
 
   const [loading, setLoading] = useState(false);
+  const [showTransfer, setShowTransfer] = useState(false);
+  const [selectedAsset, setSelectedAsset] = useState<any>(null);
 
   const handleMint = async () => {
     if (!wallet || !file || !tokenName) return;
@@ -136,6 +139,54 @@ export default function Home() {
     }
   };
 
+  const handleTransfer = async (receiver: string) => {
+    try {
+      if (!wallet || !selectedAsset) return;
+
+      const provider = new BlockfrostProvider(process.env.NEXT_PUBLIC_BLOCKFROST!);
+
+      const txBuilder = new MeshTxBuilder({
+        fetcher: provider,
+        verbose: true,
+      });
+
+      const changeAddress =
+        await wallet.getChangeAddress();
+
+      const utxos = await wallet.getUtxos();
+
+      const txHex = await txBuilder
+        .txOut(receiver, [
+          {
+            unit: selectedAsset.unit,
+            quantity: "1",
+          },
+        ])
+
+        .changeAddress(changeAddress)
+
+        .selectUtxosFrom(utxos)
+
+        .complete();
+
+      const signedTx =
+        await wallet.signTx(txHex);
+
+      const txHash =
+        await wallet.submitTx(signedTx);
+
+      alert("NFT transferred successfully!");
+
+      console.log(txHash);
+      setShowTransfer(false);
+
+
+    } catch (error) {
+      console.log(error);
+      alert("Transfer failed");
+    }
+  };
+  
   // Fetch metadata
   useEffect(() => {
     const fetchData = async () => {
@@ -188,6 +239,17 @@ export default function Home() {
               assets={assets}
               metadataMap={metadataMap}
               onBurn={handleBurn}
+              onShare={(asset: any) => {
+                setSelectedAsset(asset);
+                setShowTransfer(true);
+              }}
+            />
+
+            <TransferModal
+              show={showTransfer}
+              asset={selectedAsset}
+              onClose={() => setShowTransfer(false)}
+              onTransfer={handleTransfer}
             />
      
       

@@ -1,6 +1,6 @@
 "use client";
 
-export default function NFTCard({ asset, metadata, onBurn }: any) {
+export default function NFTCard({ asset, metadata, onBurn, onShare }: any) {
   return (
     <div className="bg-white p-4 rounded-xl shadow w-full max-w-sm">
 
@@ -25,12 +25,22 @@ export default function NFTCard({ asset, metadata, onBurn }: any) {
         Description: {metadata?.description || "No description"}
       </p>
 
-      <button
-        onClick={() => onBurn(metadata?.name)}
-        className="bg-red-500 hover:bg-red-600 text-white w-full mt-4 py-2 rounded"
-      >
-        Burn
-      </button>
+
+       <div className="flex gap-3 mt-4">
+        <button
+          onClick={() => onBurn(metadata?.name)}
+          className="bg-red-500 hover:bg-red-600 text-white w-full mt-4 py-2 rounded"
+        >
+          Burn
+        </button>
+
+        <button
+          onClick={() => onShare(asset)}
+          className="bg-blue-500 hover:bg-blue-600 text-white w-full mt-4 py-2 rounded"
+        >
+          Share
+        </button>
+      </div>
     </div>
   );
 }
